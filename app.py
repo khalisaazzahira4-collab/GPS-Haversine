@@ -3,15 +3,9 @@ import streamlit as st
 import math
 
 # KONFIGURASI
-st.set_page_config(
-    page_title="GPS Distance Calculator",
-    layout="centered"
-)
-
+st.set_page_config(page_title="GPS Distance Calculator", layout="centered")
 st.title("GPS Distance Calculator")
-st.caption(
-    "Perhitungan Jarak Geografis Menggunakan Formula Haversine"
-)
+st.caption("Perhitungan Jarak Geografis Menggunakan Formula Haversine")
 
 st.divider()
 
@@ -22,34 +16,17 @@ col1, col2 = st.columns(2)
 
 with col1:
     st.markdown("**Titik Pertama**")
-    lat1 = st.number_input(
-        "Latitude 1", -90.0, 90.0, 5.5483,
-        format="%.6f"
-    )
-    lon1 = st.number_input(
-        "Longitude 1", -180.0, 180.0, 95.3238,
-        format="%.6f"
-    )
+    lat1 = st.number_input("Latitude 1", -90.0, 90.0, 5.5483, format="%.6f")
+    lon1 = st.number_input("Longitude 1", -180.0, 180.0, 95.3238, format="%.6f")
 
 with col2:
     st.markdown("**Titik Kedua**")
-    lat2 = st.number_input(
-        "Latitude 2", -90.0, 90.0, 5.2030,
-        format="%.6f"
-    )
-    lon2 = st.number_input(
-        "Longitude 2", -180.0, 180.0, 96.7000,
-        format="%.6f"
-    )
+    lat2 = st.number_input("Latitude 2", -90.0, 90.0, 5.2030, format="%.6f")
+    lon2 = st.number_input("Longitude 2", -180.0, 180.0, 96.7000, format="%.6f")
 
 # PERHITUNGAN
-if st.button(
-    "Hitung Jarak",
-    type="primary",
-    use_container_width=True
-):
+if st.button("Hitung Jarak", type="primary", use_container_width=True):
 
-    # Jari-jari bumi dalam kilometer
     R = 6371
 
     # Konversi derajat ke radian
@@ -84,36 +61,23 @@ if st.button(
     col1, col2 = st.columns(2)
 
     with col1:
-        st.metric(
-            "Jarak (Kilometer)",
-            f"{distance:.2f} km"
-        )
+        st.metric("Jarak (Kilometer)", f"{distance:.2f} km")
 
     with col2:
-        st.metric(
-            "Jarak (Meter)",
-            f"{distance * 1000:.2f} m"
-        )
+        st.metric("Jarak (Meter)", f"{distance * 1000:.2f} m")
 
     # PROSES PERHITUNGAN
     st.divider()
     st.subheader("Proses Perhitungan")
 
-    with st.expander(
-        "Lihat Tahapan Perhitungan",
-        expanded=True
-    ):
+    with st.expander("Lihat Tahapan Perhitungan", expanded=True):
 
         st.markdown("**1. Konversi Koordinat ke Radian**")
 
-        st.latex(
-            r"\varphi_1 = \text{radians}(\text{Latitude}_1)"
-        )
+        st.latex(r"\varphi_1 = \text{radians}(\text{Latitude}_1)")
         st.write(f"φ₁ = {phi1:.6f} rad")
 
-        st.latex(
-            r"\varphi_2 = \text{radians}(\text{Latitude}_2)"
-        )
+        st.latex(r"\varphi_2 = \text{radians}(\text{Latitude}_2)")
         st.write(f"φ₂ = {phi2:.6f} rad")
 
         st.write(f"Δφ = {delta_phi:.6f} rad")
